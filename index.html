@@ -43,6 +43,8 @@ button:disabled{opacity:.6;cursor:wait}
 
 <script>
 {
+// The browser decrypts only on a secure (HTTPS) page; an http:// visit is sent to https://.
+if(location.protocol==="http:"&&location.hostname!=="localhost")location.replace("https://"+location.host+location.pathname);
 const ITER=600000, $=id=>document.getElementById(id);
 const KEY="cutpoint-dataroom-pw";
 // The password is kept in this browser only (localStorage), on a device the reader chose to trust.
